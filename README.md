@@ -13,7 +13,7 @@ JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-17.0.1.jdk/Contents/Home mvn cle
 ```
 
 Generated outputs:
-- jar: `target/vljtable-1.1-beta-SNAPSHOT.jar`
+- jar: `target/vljtable-1.1-beta.jar`
 - API docs: `target/site/apidocs/index.html`
 
 ## Project Layout
