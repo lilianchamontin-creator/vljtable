@@ -70,6 +70,9 @@ public class FilterModel extends AbstractTableModel implements TableModelListene
   
   /** Sets a filter value for a given column */
   public void setFilter(int col, Object value) {
+    if (filters[col] == null) {
+      return;
+    }
     filters[col].setFilter(value);
     rebuildIndex();
   }

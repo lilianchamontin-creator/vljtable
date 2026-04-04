@@ -436,7 +436,7 @@ public class VLJTable extends JTable {
     filterSubHeader.removeAll();
     for (int i = 0; i < getModel().getColumnCount(); i++) {
       int col = getColumnModel().getColumn(i).getModelIndex();
-      FilterCellEditor fcEditor = filterColumnModel.getFilterCellEditor(col);
+      FilterCellEditor fcEditor = getVisibleFilterCellEditor(col);
       JComponent tfComp =  fcEditor != null ?(JComponent) fcEditor : new JLabel();
       filterSubHeader.add(tfComp);
     }
@@ -476,7 +476,7 @@ public class VLJTable extends JTable {
       
       // install the filter for every column (except when it has a null filter)
       for (int i = 0; i < getModel().getColumnCount(); i++) {
-        final FilterCellEditor fcEditor = filterColumnModel.getFilterCellEditor(i);
+        final FilterCellEditor fcEditor = getVisibleFilterCellEditor(i);
         if (fcEditor != null){
           // when null (no filter available), we replace it by a simple label
           fcEditor.setValue(null); // empty at first show
@@ -519,6 +519,13 @@ public class VLJTable extends JTable {
     isFilterHeaderDisplayed = true;
 
     
+  }
+
+  private FilterCellEditor getVisibleFilterCellEditor(int column) {
+    if (((FilterModel) getModel()).getFilter(column) == null) {
+      return null;
+    }
+    return filterColumnModel.getFilterCellEditor(column);
   }
   
   
