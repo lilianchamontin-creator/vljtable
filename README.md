@@ -19,10 +19,12 @@ Generated outputs:
 ## Project Layout
 
 - `src/`: main library sources and packaged resources
+- `demo/`: standalone Swing demo application for exercising filtering and sorting behavior
 
 ## Documentation
 
 - API documentation is generated with Maven Javadoc.
+- The demo can be launched from the repository root with `./start-demo.sh`.
 
 ## License
 
